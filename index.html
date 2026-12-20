@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>世紀雄偉五｜人生第一個家，從這裡開始</title>
+<meta name="description" content="博士居建設「世紀雄偉五」台中梧棲兩房，總價638萬，定簽38萬起，月付1.5萬，租不如買。賞屋採預約制。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal:#0f3d3e; --teal2:#145255; --teal-soft:#e6f0ef;
+    --orange:#e67a1f; --orange2:#f59a3c; --orange-soft:#fff1e2;
+    --ink:#1c2b2b; --muted:#5b6d6c; --bg:#ffffff; --surface:#f7f5f1;
+    --line:#e3ded6; --card:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --teal:#0b2e2f; --teal2:#123f41; --teal-soft:#16383a;
+      --orange:#f59a3c; --orange2:#ffb25e; --orange-soft:#3a2a1a;
+      --ink:#f2efe9; --muted:#b8c4c2; --bg:#101a1a; --surface:#162222;
+      --line:#2a3a39; --card:#182626; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.65;
+    padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+  a{color:inherit}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+  /* top strip */
+  .top{background:var(--teal);color:#fff}
+  .top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px;font-size:14px}
+  .top b{letter-spacing:.06em}
+  .top span{opacity:.85;white-space:nowrap}
+
+  /* hero */
+  .hero{background:var(--teal);color:#fff;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-90px;bottom:-130px;width:340px;height:340px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,rgba(245,154,60,.55),rgba(245,154,60,0) 68%);pointer-events:none}
+  .hero .wrap{padding-top:42px;padding-bottom:44px;position:relative;z-index:1}
+  .place{color:var(--orange2);font-weight:700;letter-spacing:.14em;font-size:14px;margin:0 0 14px}
+  h1{font-family:"Noto Serif TC",serif;font-size:clamp(34px,7.2vw,58px);line-height:1.22;margin:0 0 16px;font-weight:900}
+  .lede{font-size:clamp(16px,2.6vw,19px);opacity:.92;margin:0;max-width:620px}
+  .price-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 22px;margin-top:34px}
+  .price-label{font-size:15px;letter-spacing:.18em;opacity:.85;padding-bottom:18px}
+  .price{font-size:clamp(72px,17vw,132px);line-height:.95;font-weight:900;letter-spacing:-.02em;color:#fff}
+  .price small{font-size:.42em;font-weight:900;color:var(--orange2);margin-left:6px;letter-spacing:0}
+  .price-note{width:100%;opacity:.85;font-size:14px;margin-top:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
+  .chips li{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;font-size:14.5px;background:rgba(255,255,255,.07)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:13px 26px;
+    border-radius:999px;font-weight:700;font-size:16.5px;text-decoration:none;border:2px solid transparent;cursor:pointer}
+  .btn-orange{background:var(--orange);color:#fff}
+  .btn-orange:active{background:#c96614}
+  .btn-ghost{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}
+  @media (prefers-color-scheme: dark){ .btn-orange{color:#221503} }
+
+  section{padding:52px 0}
+  section.alt{background:var(--surface)}
+  h2{font-family:"Noto Serif TC",serif;font-size:clamp(25px,4.6vw,34px);line-height:1.35;margin:0 0 10px;font-weight:900;color:var(--teal)}
+  @media (prefers-color-scheme: dark){ h2{color:#eaf2f1} }
+  .sub{color:var(--muted);margin:0 0 28px;max-width:640px}
+
+  /* two big numbers */
+  .pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .pay{border-radius:20px;padding:28px 24px;background:var(--orange-soft);border:1px solid var(--line)}
+  .pay.teal{background:var(--teal-soft)}
+  .pay .k{font-size:15px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:0}
+  .pay .v{font-size:clamp(40px,9vw,64px);font-weight:900;line-height:1.1;margin:6px 0 4px;color:var(--orange)}
+  .pay.teal .v{color:var(--teal2)}
+  @media (prefers-color-scheme: dark){ .pay.teal .v{color:#7fc4c0} }
+  .pay .v small{font-size:.45em}
+  .pay .d{margin:0;color:var(--muted);font-size:14.5px}
+  .pay-note{margin:16px 0 0;color:var(--muted);font-size:14px}
+
+  /* facts */
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .fact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px}
+  .fact .n{font-size:26px;font-weight:900;color:var(--teal2);line-height:1.25}
+  @media (prefers-color-scheme: dark){ .fact .n{color:#8fd0cb} }
+  .fact .n em{font-style:normal;color:var(--orange)}
+  .fact p{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+
+  /* calculator */
+  .calc{background:var(--teal);color:#fff;border-radius:24px;padding:30px 26px}
+  .calc h2{color:#fff}
+  .calc .sub{color:rgba(255,255,255,.8)}
+  .calc-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:start}
+  .field{margin-bottom:22px}
+  .field label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700;margin-bottom:8px}
+  .field output{font-size:20px;font-weight:900;color:var(--orange2);white-space:nowrap}
+  input[type=range]{width:100%;height:40px;accent-color:var(--orange);cursor:pointer;margin:0}
+  .range-ends{display:flex;justify-content:space-between;font-size:12.5px;opacity:.7;margin-top:-4px}
+  .years{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .years button{min-height:52px;border-radius:14px;border:1.5px solid rgba(255,255,255,.4);background:transparent;
+    color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;padding:10px 6px}
+  .years button[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#fff}
+  @media (prefers-color-scheme: dark){ .years button[aria-pressed=true]{color:#221503} }
+  .result{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:24px 22px}
+  .result .k{margin:0;font-size:14.5px;letter-spacing:.1em;opacity:.85}
+  .monthly{font-size:clamp(40px,8vw,54px);font-weight:900;line-height:1.15;margin:4px 0}
+  .monthly small{font-size:.42em;opacity:.85}
+  .compare{border-top:1px solid rgba(255,255,255,.2);margin-top:16px;padding-top:16px;display:grid;gap:10px;font-size:15px}
+  .compare div{display:flex;justify-content:space-between;gap:14px}
+  .compare b{white-space:nowrap}
+  .compare .hl{color:var(--orange2)}
+  .calc-note{margin:20px 0 0;font-size:13.5px;opacity:.78;line-height:1.7}
+
+  /* materials */
+  .mats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0;list-style:none;margin:0}
+  .mats li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .mats .brand{font-weight:900;font-size:19px;color:var(--teal2)}
+  @media (prefers-color-scheme: dark){ .mats .brand{color:#8fd0cb} }
+  .mats p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+  .rc{margin-top:14px;background:var(--teal-soft);border-radius:18px;padding:22px 24px;font-size:17px}
+  .rc b{color:var(--teal2)}
+  @media (prefers-color-scheme: dark){ .rc b{color:#8fd0cb} }
+  .gift{margin-top:14px;display:flex;gap:14px;align-items:center;background:var(--orange-soft);
+    border:1.5px dashed var(--orange);border-radius:18px;padding:20px 24px}
+  .gift .tag{background:var(--orange);color:#fff;font-weight:900;border-radius:999px;padding:5px 14px;white-space:nowrap;font-size:14px}
+  @media (prefers-color-scheme: dark){ .gift .tag{color:#221503} }
+  .gift p{margin:0;font-size:17px;font-weight:700}
+
+  /* nearby */
+  .near{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .near .item{border-top:4px solid var(--orange);background:var(--card);border-left:1px solid var(--line);
+    border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0 0 18px 18px;padding:20px}
+  .near h3{margin:0 0 6px;font-size:19px}
+  .near p{margin:0;color:var(--muted);font-size:14.5px}
+
+  /* booking */
+  .book{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+  .book-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .book-list li{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .book-list li:first-child{padding-top:2px}
+  .book-list .k{flex:0 0 84px;font-weight:900;color:var(--teal2)}
+  @media (prefers-color-scheme: dark){ .book-list .k{color:#8fd0cb} }
+  .book-list .v{margin:0}
+  .book-list .v small{display:block;color:var(--muted)}
+  .book-card{background:var(--teal);color:#fff;border-radius:22px;padding:28px 26px}
+  .book-card p{margin:0 0 6px;opacity:.88}
+  .book-card .phone{display:block;font-size:clamp(26px,6vw,34px);font-weight:900;color:#fff;text-decoration:none;line-height:1.3;margin:8px 0 20px}
+  .book-card .btn{width:100%}
+  .book-card .btn + .btn{margin-top:12px}
+  footer{padding:34px 0 10px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+  footer p{margin:0 0 6px}
+
+  /* sticky bottom bar */
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);
+    border-top:1px solid var(--line);
+    padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+  .sticky .inner{max-width:1060px;margin:0 auto;display:flex;gap:10px;align-items:center}
+  .sticky .mini{flex:1;min-width:0;line-height:1.3}
+  .sticky .mini b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sticky .mini span{font-size:13px;color:var(--muted)}
+  .sticky .btn{min-height:50px;padding:11px 22px;font-size:16px;flex:0 0 auto}
+  .btn-teal{background:var(--teal);color:#fff}
+
+  @media (max-width:760px){
+    section{padding:40px 0}
+    .facts,.mats,.near{grid-template-columns:1fr 1fr}
+    .calc-grid,.book{grid-template-columns:1fr}
+    .sticky .mini{display:none}
+    .sticky .btn{flex:1}
+  }
+  @media (max-width:460px){
+    .pay-grid{grid-template-columns:1fr}
+    .facts,.mats,.near{grid-template-columns:1fr}
+    .top span{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <b>博士居建設「世紀雄偉五」</b>
+    <span>台中・梧棲</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="place">台中梧棲 ・ 兩房新成家</p>
+    <h1>人生第一個家，<br>從這裡開始</h1>
+    <p class="lede">不用一次到位，也不用先背上太重的負擔。23.15 坪兩房，一層兩戶、三面採光，給第一次買房的你，一個剛剛好的開始。</p>
+    <div class="price-row">
+      <span class="price-label">總價</span>
+      <span class="price">638<small>萬</small></span>
+      <span class="price-note">23.15 坪 ・ 兩房 ・ 全棟僅 20 戶</span>
+    </div>
+    <ul class="chips">
+      <li>一層兩戶</li>
+      <li>三面採光</li>
+      <li>住戶單純</li>
+      <li>預計 2028 年 Q3 完工</li>
+    </ul>
+    <div class="cta-row">
+      <a class="btn btn-orange" href="tel:+886426653057">打電話預約賞屋</a>
+      <a class="btn btn-ghost" href="https://newhouse.591.com.tw/139621" target="_blank" rel="noopener">到 591 看建案</a>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>先看兩個數字，心裡就有底</h2>
+    <p class="sub">買第一間房，最怕的是不知道要準備多少、每個月要付多少。這裡先把最重要的兩個數字講清楚。</p>
+    <div class="pay-grid">
+      <div class="pay">
+        <p class="k">定簽</p>
+        <p class="v">38<small> 萬起</small></p>
+        <p class="d">先把喜歡的那一戶訂下來，工程款再分期慢慢來。</p>
+      </div>
+      <div class="pay teal">
+        <p class="k">月付</p>
+        <p class="v">1.5<small> 萬</small></p>
+        <p class="d">租不如買。以 40 年期試算，每個月的負擔接近在外租一間房。</p>
+      </div>
+    </div>
+    <p class="pay-note">定簽並非全部自備款；實際付款方式與貸款條件，依合約及銀行核貸結果為準。想知道完整的付款安排，歡迎來現場，我們一筆一筆算給你聽。</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>小而剛好，住起來不將就</h2>
+    <p class="sub">全棟只有 20 戶，鄰居彼此都認得；一層兩戶，回家不用等電梯，也少了走道上的吵雜。</p>
+    <div class="facts">
+      <div class="fact"><div class="n">23.15 <em>坪</em></div><p>兩房格局，客廳、臥室、廚房各就其位，小家庭剛剛好。</p></div>
+      <div class="fact"><div class="n">一層<em>兩戶</em></div><p>住戶單純、彼此不打擾，回家就是安靜的。</p></div>
+      <div class="fact"><div class="n">三面<em>採光</em></div><p>白天不用開燈，通風也好，住久了才知道差別。</p></div>
+      <div class="fact"><div class="n">全棟 <em>20 戶</em></div><p>戶數少、住戶單純，社區維護也比較單純。</p></div>
+      <div class="fact"><div class="n">2028 <em>Q3</em></div><p>預計完工時間，邊存錢邊等新家，一步一步來。</p></div>
+      <div class="fact"><div class="n">梧棲<em>生活圈</em></div><p>工作、採買、假日走走，都在生活半徑裡。</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="calc">
+      <h2>房貸月付，自己算算看</h2>
+      <p class="sub">拉動下面的數字，看看不同貸款金額、利率和年限，每個月大約要付多少。</p>
+      <div class="calc-grid">
+        <div>
+          <div class="field">
+            <label for="loan">貸款金額 <output id="loanOut" for="loan">478.5 萬</output></label>
+            <input type="range" id="loan" min="200" max="638" step="0.5" value="478.5">
+            <div class="range-ends"><span>200 萬</span><span>638 萬</span></div>
+          </div>
+          <div class="field">
+            <label for="rate">年利率 <output id="rateOut" for="rate">2.3%</output></label>
+            <input type="range" id="rate" min="1.5" max="3.5" step="0.05" value="2.3">
+            <div class="range-ends"><span>1.5%</span><span>3.5%</span></div>
+          </div>
+          <div class="field">
+            <label>貸款年限</label>
+            <div class="years" role="group" aria-label="貸款年限">
+              <button type="button" data-years="20" aria-pressed="false">20 年</button>
+              <button type="button" data-years="30" aria-pressed="false">30 年</button>
+              <button type="button" data-years="40" aria-pressed="true">40 年</button>
+            </div>
+          </div>
+        </div>
+        <div class="result" aria-live="polite">
+          <p class="k">每月大約付</p>
+          <p class="monthly"><span id="monthly">15,257</span><small> 元／月</small></p>
+          <div class="compare">
+            <div><span>40 年期</span><b id="cmp40" class="hl">約 15,257 元</b></div>
+            <div><span>30 年期</span><b id="cmp30">約 18,413 元</b></div>
+            <div><span>兩者每月相差</span><b id="cmpDiff">約 3,156 元</b></div>
+          </div>
+        </div>
+      </div>
+      <p class="calc-note">試算方式：本息平均攤還。預設以貸款 478.5 萬元、年利率 2.3% 計算，40 年期月付約 15,257 元，30 年期月付約 18,413 元。年限拉長，每月付得少一點，但總利息會比較多；能不能貸到 40 年，要看年齡與銀行核貸結果，實際貸款金額、利率與年限依銀行核貸為準。</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>每天用得到的，都用好一點的</h2>
+    <p class="sub">廚具、衛浴、窗戶、地板——這些是住進去之後天天碰到的地方，我們選了大家都認得的品牌。</p>
+    <ul class="mats">
+      <li><span class="brand">櫻花廚具</span><p>下廚的地方，用得順手最重要。</p></li>
+      <li><span class="brand">TOTO 衛浴</span><p>每天早晚都要用，耐用好清理。</p></li>
+      <li><span class="brand">鵝牌氣密窗</span><p>關上窗，隔音也隔掉外面的風。</p></li>
+      <li><span class="brand">三菱電梯</span><p>上下樓的日常，穩穩地來。</p></li>
+      <li><span class="brand">太格木質地板</span><p>赤腳踩上去，是家的溫度。</p></li>
+      <li><span class="brand">住戶單純</span><p>全棟 20 戶，鄰居之間彼此照應。</p></li>
+    </ul>
+    <div class="rc"><b>RC 鋼筋混凝土實牆</b>｜厚實隔間・堅固耐用・優良隔音</div>
+    <div class="gift">
+      <span class="tag">限量</span>
+      <p>限量贈送系統傢俱——搬進來，就有家的樣子。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>住在梧棲，日子很方便</h2>
+    <p class="sub">上班近、假日有地方去，這是很多在地首購族選梧棲的原因。</p>
+    <div class="near">
+      <div class="item"><h3>三井 Outlet</h3><p>假日逛街、看海、吃頓好的，說走就走。</p></div>
+      <div class="item"><h3>台中港</h3><p>海邊的日常，散步吹風都很近。</p></div>
+      <div class="item"><h3>科技產業園區</h3><p>在園區上班的話，通勤時間省下來陪家人。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="book">
+  <div class="wrap">
+    <h2>來現場看看，再慢慢想</h2>
+    <p class="sub">買房是大事，不用急著決定。先來看看格局、聊聊付款方式，回去再和家人商量。</p>
+    <div class="book">
+      <ul class="book-list">
+        <li><span class="k">賞屋方式</span><p class="v">採預約制<small>先打電話約時間，我們留好時間陪你慢慢看。</small></p></li>
+        <li><span class="k">接待時間</span><p class="v">10:00 – 17:00</p></li>
+        <li><span class="k">接待會館</span><p class="v">台中市梧棲區民和路一段 188 號</p></li>
+        <li><span class="k">預計完工</span><p class="v">2028 年 Q3</p></li>
+      </ul>
+      <div class="book-card">
+        <p>預約專線</p>
+        <a class="phone" href="tel:+886426653057">04-26653057</a>
+        <a class="btn btn-orange" href="tel:+886426653057">打電話預約賞屋</a>
+        <a class="btn btn-ghost" href="https://newhouse.591.com.tw/139621" target="_blank" rel="noopener">到 591 看建案詳情</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>博士居建設「世紀雄偉五」・台中市梧棲區・總價 638 萬・23.15 坪兩房・全棟 20 戶・預計 2028 年 Q3 完工。</p>
+    <p>本頁金額與月付為試算示意，實際付款方式、貸款金額、利率與年限，依買賣合約及銀行核貸結果為準。</p>
+  </div>
+</footer>
+
+<nav class="sticky" aria-label="快速聯絡">
+  <div class="inner">
+    <div class="mini"><b>總價 638 萬・定簽 38 萬起</b><span>賞屋採預約制 10:00–17:00</span></div>
+    <a class="btn btn-teal" href="https://newhouse.591.com.tw/139621" target="_blank" rel="noopener">591 建案</a>
+    <a class="btn btn-orange" href="tel:+886426653057">預約賞屋</a>
+  </div>
+</nav>
+
+<script>
+(function(){
+  var loan=document.getElementById('loan'), rate=document.getElementById('rate');
+  var loanOut=document.getElementById('loanOut'), rateOut=document.getElementById('rateOut');
+  var monthly=document.getElementById('monthly');
+  var cmp40=document.getElementById('cmp40'), cmp30=document.getElementById('cmp30'), cmpDiff=document.getElementById('cmpDiff');
+  var yearBtns=Array.prototype.slice.call(document.querySelectorAll('.years button'));
+  var years=40;
+  function pmt(principal, annualRate, yrs){
+    var r=annualRate/100/12, n=yrs*12;
+    if(r===0) return principal/n;
+    var f=Math.pow(1+r,n);
+    return principal*r*f/(f-1);
+  }
+  function fmt(n){ return Math.round(n).toLocaleString('zh-TW'); }
+  function update(){
+    var loanWan=parseFloat(loan.value), r=parseFloat(rate.value);
+    loanOut.textContent=(loanWan % 1 === 0 ? loanWan.toFixed(0) : loanWan.toFixed(1))+' 萬';
+    rateOut.textContent=(Math.round(r*100)/100).toString().replace(/0$/,'')+'%';
+    var principal=loanWan*10000;
+    var m=pmt(principal,r,years), m40=pmt(principal,r,40), m30=pmt(principal,r,30);
+    monthly.textContent=fmt(m);
+    cmp40.textContent='約 '+fmt(m40)+' 元';
+    cmp30.textContent='約 '+fmt(m30)+' 元';
+    cmpDiff.textContent='約 '+fmt(Math.abs(m30-m40))+' 元';
+    cmp40.className = years===40 ? 'hl' : '';
+    cmp30.className = years===30 ? 'hl' : '';
+  }
+  loan.addEventListener('input',update);
+  rate.addEventListener('input',update);
+  yearBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      years=parseInt(btn.getAttribute('data-years'),10);
+      yearBtns.forEach(function(b){ b.setAttribute('aria-pressed', b===btn ? 'true' : 'false'); });
+      update();
+    });
+  });
+  update();
+})();
+</script>
+</body>
+</html>
