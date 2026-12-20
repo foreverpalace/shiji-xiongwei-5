@@ -161,6 +161,26 @@
   .sticky .btn{min-height:50px;padding:11px 22px;font-size:16px;flex:0 0 auto}
   .btn-teal{background:var(--teal);color:#fff}
 
+  /* call fallback: tel: links do nothing in desktop browsers and in-app
+     browsers (LINE / Facebook), so tapping a call button also shows the
+     number with a copy button. */
+  .call-toast{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;
+    padding:16px 16px calc(96px + env(safe-area-inset-bottom,0px));background:rgba(16,26,26,.45)}
+  .call-toast[hidden]{display:none}
+  .call-toast-card{position:relative;width:100%;max-width:420px;background:var(--card);color:var(--ink);
+    border-radius:20px;padding:24px 22px 20px;box-shadow:0 12px 40px rgba(0,0,0,.25);text-align:center}
+  .call-toast-title{margin:0;font-weight:700;color:var(--muted);font-size:14px;letter-spacing:.1em}
+  .call-toast-num{margin:6px 0 4px;font-size:34px;font-weight:900;color:var(--teal2);letter-spacing:.02em}
+  .call-toast-hint{margin:0 0 18px;color:var(--muted);font-size:14.5px}
+  .call-toast-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .call-toast-btns .btn{min-height:52px;padding:12px 10px;font-size:16px;width:100%}
+  .btn-ghost-dark{border:2px solid var(--teal);color:var(--teal);background:transparent}
+  .call-toast-close{position:absolute;top:10px;right:14px;border:0;background:transparent;font-size:18px;color:var(--muted);cursor:pointer;padding:6px}
+  @media (prefers-color-scheme: dark){
+    .call-toast-num{color:#8fd0cb}
+    .btn-ghost-dark{border-color:#8fd0cb;color:#8fd0cb}
+  }
+
   @media (max-width:760px){
     section{padding:40px 0}
     .facts,.mats,.near{grid-template-columns:1fr 1fr}
@@ -352,6 +372,19 @@
   </div>
 </nav>
 
+<div class="call-toast" id="callToast" role="dialog" aria-label="預約專線" hidden>
+  <div class="call-toast-card">
+    <p class="call-toast-title">預約專線</p>
+    <p class="call-toast-num">04-26653057</p>
+    <p class="call-toast-hint">如果沒有跳出撥號畫面，點下面複製號碼，再自己撥打就好。</p>
+    <div class="call-toast-btns">
+      <a class="btn btn-orange" href="tel:+886426653057">直接撥打</a>
+      <button type="button" class="btn btn-ghost-dark" id="copyPhoneBtn">複製號碼</button>
+    </div>
+    <button type="button" class="call-toast-close" id="callToastClose" aria-label="關閉">✕</button>
+  </div>
+</div>
+
 <script>
 (function(){
   var loan=document.getElementById('loan'), rate=document.getElementById('rate');
@@ -390,6 +423,41 @@
     });
   });
   update();
+})();
+
+/* Call-button fallback: a tap on any tel: link still tries to dial, and a
+   moment later shows the number with a copy button, so the button is never
+   a dead tap on desktop or inside LINE / Facebook's built-in browser. */
+(function(){
+  var toast=document.getElementById('callToast');
+  var copyBtn=document.getElementById('copyPhoneBtn');
+  var closeBtn=document.getElementById('callToastClose');
+  var num='04-26653057';
+  if(!toast||!copyBtn||!closeBtn) return;
+  function show(){ toast.hidden=false; }
+  function hide(){ toast.hidden=true; }
+  Array.prototype.slice.call(document.querySelectorAll('a[href^="tel:"]')).forEach(function(a){
+    if(a.closest('#callToast')) return;
+    a.addEventListener('click',function(){ setTimeout(show,350); });
+  });
+  function copied(){
+    copyBtn.textContent='已複製 ✓';
+    setTimeout(function(){ copyBtn.textContent='複製號碼'; },2000);
+  }
+  function fallbackCopy(){
+    var t=document.createElement('textarea');
+    t.value=num; t.style.position='fixed'; t.style.opacity='0';
+    document.body.appendChild(t); t.select();
+    try{ document.execCommand('copy'); copied(); }catch(e){}
+    document.body.removeChild(t);
+  }
+  copyBtn.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(num).then(copied,fallbackCopy);
+    }else{ fallbackCopy(); }
+  });
+  closeBtn.addEventListener('click',hide);
+  toast.addEventListener('click',function(e){ if(e.target===toast) hide(); });
 })();
 </script>
 </body>
